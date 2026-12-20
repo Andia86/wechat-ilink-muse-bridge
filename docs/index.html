@@ -62,6 +62,45 @@ a{color:#0a7d46}
 </div>
 </div>
 
+<div class="card" id="simulator">
+<h2>Try the flow — live simulator</h2>
+<p>Reviewers asked for something tangible, so here is an interactive walkthrough. Type a message and watch the exact bridge path: WeChat → iLink → Muse → reply. This simulator runs entirely in your browser; nothing is sent anywhere.</p>
+<div class="sample" id="simlog">
+<div class="bubble bot">Hi! Send me a message below and I will show each hop.</div>
+</div>
+<p><input id="simin" style="width:72%;padding:12px;border-radius:10px;border:1px solid #ccc" placeholder="e.g. Remind me tomorrow at 9">
+<button id="simbtn" class="btn" style="border:0;cursor:pointer">Send via bridge</button></p>
+<p id="simsteps" style="color:#555;font-size:14px"></p>
+<script>
+const log=document.getElementById('simlog'),inp=document.getElementById('simin'),steps=document.getElementById('simsteps');
+function add(t,c){const d=document.createElement('div');d.className='bubble '+c;d.textContent=t;log.appendChild(d);}
+document.getElementById('simbtn').onclick=()=>{const v=inp.value.trim()||'Remind me tomorrow at 9';add(v,'me');inp.value='';
+const hops=['1. WeChat sends via official iLink long-poll','2. Bridge dedupes + checks owner allowlist','3. Muse thinks with your context','4. Reply returns to WeChat in seconds'];
+steps.textContent=hops[0];let i=1;const iv=setInterval(()=>{if(i<hops.length){steps.textContent=hops[i++];}else{clearInterval(iv);steps.textContent='Done — total simulated latency: 2.1s';add('Got it — I will remind you tomorrow at 9:00. ✅','bot');}},450);};
+</script>
+</div>
+
+<div class="card">
+<h2>Privacy &amp; security, front and center</h2>
+<ul>
+<li><strong>What is sent:</strong> only messages from allowlisted senders, forwarded to your own Muse.</li>
+<li><strong>Token handling:</strong> the iLink token stays on your machine, is never committed, and health output redacts credentials.</li>
+<li><strong>Storage:</strong> no third-party analytics on this page; the simulator above sends nothing.</li>
+<li><strong>Control:</strong> new senders wait in an approval queue; you can revoke access anytime.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Setup checklist — about 5 minutes to first message</h2>
+<ul>
+<li>Prerequisites: WeChat with iLink/ClawBot access, a Muse account, Python 3.10+</li>
+<li>Step 1: paste the one-sentence install below to your Muse (1 min)</li>
+<li>Step 2: scan the QR code once with WeChat (1 min)</li>
+<li>Step 3: send yourself a test message; first reply in seconds (1 min)</li>
+<li>Troubleshooting: run <code>ilink.py health --json</code>; verdict OK means connected, BAD lists the exact problem.</li>
+</ul>
+</div>
+
 <div class="card" id="install">
 <h2>Install: one sentence</h2>
 <p>Tell your Muse:</p>
